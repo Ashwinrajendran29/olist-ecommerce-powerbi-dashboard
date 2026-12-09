@@ -1,0 +1,5 @@
+data/raw/
+.DS_Store
+~$*
+*.pbix.bak
+__pycache__/
