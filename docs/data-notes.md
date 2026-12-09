@@ -45,7 +45,7 @@ The first and last months are nearly empty: 2016-09 (4 orders), 2016-12 (1), 201
 ## Payments
 
 - 4,446 orders have more than one payment row (e.g. credit card + voucher).
-- Total payments ($16.01M) are higher than items + freight ($15.84M), because installment plans add interest. Revenue measures use **item price**; payment measures use **payment_total**.
+- Total payments (R$16.01M) are higher than items + freight (R$15.84M), most likely because installment plans add interest. All amounts are in Brazilian reais (R$). Revenue measures use **item price**; payment measures use **payment_total**.
 
 ## Late deliveries vs reviews (delivered orders)
 
