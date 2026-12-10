@@ -29,12 +29,15 @@ Avg Delivery Days = AVERAGE ( FactOrders[delivery_days] )    -- 12.6 days
 
 Low Review % =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[review_score] <= 2 ),
+    CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[review_score] <= 2,
+                NOT ISBLANK ( FactOrders[review_score] ) ),
     CALCULATE ( COUNTROWS ( FactOrders ), NOT ISBLANK ( FactOrders[review_score] ) )
 )                                                            -- 14.7%
 ```
 
 `is_late` is 1 or 0 for delivered orders and blank for all other orders, so its average is the late rate. `AVERAGE` ignores the blanks.
+
+**Blank trap in Low Review %:** DAX treats BLANK as 0 in comparisons, so `review_score <= 2` alone also counts the 768 orders with no review and gives 15.5% instead of 14.7%. The extra `NOT ISBLANK` condition in the numerator fixes this.
 
 ## Time intelligence (needs the marked DimDate table)
 
