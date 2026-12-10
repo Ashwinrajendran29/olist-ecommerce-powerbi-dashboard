@@ -58,9 +58,17 @@ DIVIDE (
 )                                                            -- 3.1%
 
 Seller Rank = RANKX ( ALL ( DimSeller ), [Revenue] )
+
+-- Sellers link only to FactOrderItems, but reviews live in FactOrders.
+-- TREATAS passes the seller's order IDs across to FactOrders as a virtual filter.
+Seller Review Score =
+CALCULATE (
+    [Avg Review Score],
+    TREATAS ( VALUES ( FactOrderItems[order_id] ), FactOrders[order_id] )
+)
 ```
 
-**Cohort matrix:** put `DimCustomer[cohort_month]` on rows, `DimDate[Month Start]` on columns and `[Customers]` in values. This needs no extra DAX, because the relationships already filter orders by first-purchase cohort and order month.
+**Cohort matrix:** put `DimCustomer[cohort_month]` on rows, `DimDate[Year-Month]` on columns (visual filter Is Complete Month = 1) and `[Customers]` in values. This needs no extra DAX, because the relationships already filter orders by first-purchase cohort and order month.
 
 ## Row-level security (dynamic, by region)
 

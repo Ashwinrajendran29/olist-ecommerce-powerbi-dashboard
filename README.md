@@ -70,7 +70,7 @@ Star schema with **two fact tables at different grains** that share dimensions:
 
 Full list with expected values: [`dax/measures.md`](dax/measures.md)
 
-Revenue, Orders, Customers, Avg Order Value, Late Delivery %, Avg Review Score, Low Review %, Avg Delivery Days, Revenue MoM % (`DATEADD`), Repeat Customer % (filtered `CALCULATE`), Seller Rank (`RANKX`), and a cohort retention matrix.
+Revenue, Orders, Customers, Avg Order Value, Late Delivery %, Avg Review Score, Low Review %, Avg Delivery Days, Revenue MoM % (`DATEADD`), Repeat Customer % (filtered `CALCULATE`), Seller Rank (`RANKX`), Seller Review Score (`TREATAS` across two fact tables), and a cohort retention matrix.
 
 ## Report pages
 
